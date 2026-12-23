@@ -1,8 +1,33 @@
-# Melan
+[![Melan Browser — Windows](docs/melan.svg)](https://hikkinekko-droid.github.io/Melan-Browser/)
+
+[![Release](https://img.shields.io/github/v/release/hikkinekko-droid/Melan-Browser?color=c4adff&style=flat-square)](https://github.com/hikkinekko-droid/Melan-Browser/releases/latest)
+[![Setup downloads](https://img.shields.io/github/downloads/hikkinekko-droid/Melan-Browser/latest/Melan-Setup.exe?label=latest%20installer&color=7fe0cc&style=flat-square)](https://github.com/hikkinekko-droid/Melan-Browser/releases/latest)
+[![Stars](https://img.shields.io/github/stars/hikkinekko-droid/Melan-Browser?color=ffcf86&style=flat-square)](https://github.com/hikkinekko-droid/Melan-Browser/stargazers)
+[![GPLv3](https://img.shields.io/badge/license-GPLv3-b5a3f9?style=flat-square)](LICENSE)
+
+**[Сайт / Website](https://hikkinekko-droid.github.io/Melan-Browser/)　·　[English](#english)　·　[Идеи / Ideas](https://github.com/hikkinekko-droid/Melan-Browser/discussions/categories/ideas)　·　[Планы / Roadmap](ROADMAP.md)**
+
+# Melan Browser
 
 Браузер для Windows 10 и 11 x64 на Microsoft Edge WebView2. Интерфейс написан на C# и HTML, CSS, JavaScript.
 
 [Скачать установщик](https://github.com/hikkinekko-droid/Melan-Browser/releases/latest/download/Melan-Setup.exe) · [Переносимая сборка](https://github.com/hikkinekko-droid/Melan-Browser/releases/latest/download/Melan-Portable.exe) · [Все выпуски](https://github.com/hikkinekko-droid/Melan-Browser/releases)
+
+<a href="docs/home-gallery.png"><img alt="Обои и виджеты Melan" src="docs/home-gallery.png" width="49%"></a>
+<a href="docs/settings.png"><img alt="Производительность Melan" src="docs/settings.png" width="49%"></a>
+
+## English
+
+Melan is an open-source browser for **Windows 10 and 11 x64**, built with C# and Microsoft Edge WebView2. The browser interface is currently in Russian.
+
+**[Download the installer](https://github.com/hikkinekko-droid/Melan-Browser/releases/latest/download/Melan-Setup.exe)** · [Portable build](https://github.com/hikkinekko-droid/Melan-Browser/releases/latest/download/Melan-Portable.exe) · [Try the wallpaper preview](https://hikkinekko-droid.github.io/Melan-Browser/?en)
+
+- Arrange tabs on any edge, group related sites and view two pages side by side.
+- Hide or reorder toolbar controls and customize your start page with wallpapers and widgets.
+- Set per-site proxy rules and filter ads with MelanBlock. Extension support varies by WebView2 version.
+- Melan checks GitHub for updates every six hours unless disabled. Installation requires confirmation. Release metadata is signed, but Windows may show an unknown publisher warning for the installer.
+
+To build from source, follow the [PowerShell commands below](#build). To suggest a feature, use [Discussions](https://github.com/hikkinekko-droid/Melan-Browser/discussions). For bugs, [open an issue](https://github.com/hikkinekko-droid/Melan-Browser/issues/new) with reproduction steps and your Windows and Melan versions. Remove private data from screenshots.
 
 ## Возможности
 
@@ -12,6 +37,8 @@
 - MelanBlock фильтрует запросы по локальному списку. Прокси можно включить для отдельных сайтов.
 - Совместимость расширений зависит от WebView2. Некоторые функции сторонних магазинов и расширений могут быть недоступны.
 
+<a id="updates"></a>
+
 ## Обновления
 
 Начиная с 1.1.0 Melan проверяет последний стабильный выпуск на GitHub после запуска и каждые шесть часов. Проверку можно отключить в настройках. GitHub получает обычные сетевые данные запроса, включая IP и версию браузера. В запрос не включаются история, пароли и файлы профиля.
@@ -19,6 +46,8 @@
 При наличии новой версии выберите обновление в меню или настройках. Melan проверяет подпись файла update.txt и SHA-256 установщика. Сохраните работу перед установкой. После подтверждения и проверки загрузки браузер закроется и запустит мастер установки. Для переносимой версии скачайте новый Melan-Portable.exe вручную.
 
 Подпись метаданных обновления не заменяет подпись Windows Authenticode. При первом запуске Windows может показать предупреждение о неизвестном издателе.
+
+<a id="build"></a>
 
 ## Сборка
 

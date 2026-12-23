@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+body{margin:0;color:#f8f6ff;background:#0a0a12 radial-gradient(ellipse 75% 540px at 50% 540px,#482852 0%,#201833 54%,transparent 100%) no-repeat;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header,section,footer{margin:auto;width:min(1140px,91%)}
+a{text-decoration:none;color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+header,footer,nav,.brand,.actions,.cta,.bar,.search,.chooser{display:flex;align-items:center}
+header{height:86px;gap:30px}
+.brand{font-size:25px;letter-spacing:-1px;font-weight:700;gap:9px;margin-right:auto}
+nav,footer{gap:30px;color:#c5c2d6;font-size:15px}
+nav a:hover,footer a:hover,small a:hover{color:white;text-decoration:underline}
+#lang,.portable{border:1px solid #ffffff32;background:#ffffff08;border-radius:30px}
+#lang{padding:5px 13px;font-size:13px}
+.hero,.community{text-align:center;padding-top:clamp(35px,5vw,78px)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:clamp(38px,6.6vw,92px);line-height:1.07;letter-spacing:-.055em;font-weight:700;text-wrap:balance}
+h1{background:linear-gradient(105deg,#fff 30%,#c6adff 70%);background-clip:text;color:transparent;padding-bottom:10px}
+p{color:#c4bfd4;text-wrap:pretty}
+.hero p,.community p{font-size:clamp(17px,1.55vw,21px);max-width:620px;margin:12px auto 28px;text-wrap:balance}
+.actions{justify-content:center;gap:12px;flex-wrap:wrap}
+.cta,.portable{font-weight:600;gap:12px;justify-content:center;padding:15px 25px;transition:.18s}
+.cta{border-radius:40px;background:#c9b6ff;color:#151127;border:1px solid transparent}
+.cta:hover{background:#e2d7ff;transform:translateY(-2px)}
+.portable:hover,#lang:hover{background:#ffffff18}
+small{display:block;color:#b6adc7;margin-top:16px}
+.preview{margin:48px auto 0;border-radius:22px;border:1px solid #ffffff33;background:#1a1923;overflow:hidden;box-shadow:0 40px 90px #03010d77,0 0 0 7px #ffffff08}
+.bar{height:50px;background:#23222d;gap:24px;padding:0 20px;color:#dedbe9}
+.bar div{background:#12121a;width:62%;font-size:14px;padding:5px;border-radius:9px;color:#beb9cf;margin:auto}
+.scene{height:clamp(345px,44vw,545px);background:center/cover url(city.jpg);box-shadow:inset 0 0 0 1000px #0e091e38;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;padding-bottom:46px}
+time{font:200 clamp(68px,8vw,108px)/1.2 "Segoe UI Light","Segoe UI",sans-serif;letter-spacing:-.06em;text-shadow:0 2px 20px #0005}
+.search{width:min(530px,85%);border-radius:40px;background:#171421ed;padding:9px 10px 9px 20px;gap:14px;color:#c6c1d5;margin-top:20px;box-shadow:0 12px 40px #0004}
+.search b{margin-left:auto;background:#cab3ff;color:#151127;border-radius:50%;width:40px;font-size:24px;line-height:40px}
+.chooser{position:absolute;bottom:24px;background:#101021cf;backdrop-filter:blur(16px);border:1px solid #ffffff35;border-radius:19px;gap:12px;padding:12px;font-size:14px}
+.chooser span{padding:0 7px}
+.chooser button{width:53px;height:36px;border-radius:9px;background-size:cover;background-position:center;border:none}
+.chooser button[aria-pressed=true]{outline:2px solid white;outline-offset:3px}
+#features,.community{padding:100px 0}
+h2{font-size:clamp(32px,4.2vw,58px)}
+.columns,.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;margin-top:48px}
+h3{font-size:21px;color:#c9b6ff;margin-bottom:12px}
+.shots{grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0}figure img{width:100%;border-radius:18px;border:1px solid #ffffff20}
+figcaption{color:#c4bfd4;margin-top:10px}
+.community,footer{border-top:1px solid #ffffff20}
+footer{padding:30px 0;flex-wrap:wrap}footer span{margin-right:auto}
+@media(max-width:740px){header{height:68px;gap:12px}nav a:not(:last-child),.bar span:first-of-type,.chooser span{display:none}.columns,.shots{grid-template-columns:1fr}.actions{flex-direction:column}.cta,.portable{width:min(100%,310px);padding:13px}.bar{height:40px;gap:8px;padding:0 12px}.bar div{font-size:12px}.search{font-size:14px;gap:8px}.chooser button{width:42px}.preview{margin-top:32px}.columns{gap:25px}#features,.community{padding:64px 0}footer{gap:14px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
