@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Новая вкладка</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;color:#fafaff;background:#090a13;font:15px "Segoe UI",sans-serif;--a:#bba6ff;--b:#62eeff;--c:#643fff}
+canvas,.sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.sky{background:radial-gradient(ellipse at 15% 92%,color-mix(in srgb,var(--c) 37%,transparent),transparent 54%),radial-gradient(ellipse at 96% 60%,color-mix(in srgb,var(--b) 14%,transparent),transparent 47%),radial-gradient(ellipse at 50% 0%,#1b1b32,transparent 58%),#090a13}
+header,footer{margin:clamp(16px,3.8vh,38px) 0;width:92%;display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:2px;color:#ddddef}
+header b{font-size:21px;display:flex;align-items:center;gap:10px;letter-spacing:.6px}
+header img{display:block;width:40px;height:40px}
+
+main{text-align:center;width:min(640px,88vw)}
+time{font:200 clamp(76px,15vh,134px)/1 "Segoe UI Variable Display","Segoe UI Light",sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums;background:linear-gradient(170deg,white 42%,var(--a));color:transparent;background-clip:text}
+p{margin:10px 0 clamp(20px,4.6vh,44px);color:#dbdbea;letter-spacing:1px}
+form,nav a,aside,article{display:flex;align-items:center;background:linear-gradient(120deg,#ffffff0c,#ffffff02),#17182abe;backdrop-filter:blur(26px);border:1px solid #ffffff24;border-radius:32px;transition:.2s}
+form{padding:7px;gap:12px}
+input,button{background:none;color:white;border:0;outline-offset:3px;font:inherit}
+input{flex:1;outline:none;font-size:17px;min-width:0}input::placeholder{color:#b4b4c8}
+button{cursor:pointer;border-radius:50%;background:var(--a);width:42px;height:42px;color:#101124;font-size:23px}
+nav{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+a{color:white;text-decoration:none;padding:11px 18px;gap:10px;font-size:14px}
+a:hover,button:hover{transform:translateY(-2px);filter:brightness(1.3)}
+strong{font-size:17px}
+aside{padding:10px 14px;gap:14px}
+aside button{width:18px;height:18px;background:linear-gradient(135deg,var(--x),var(--y))}
+button[aria-pressed=true]{outline:1px solid white}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:clamp(24px,6vh,64px) auto 0;width:95%}
+article{border-radius:21px;padding:17px 20px;justify-content:space-between;gap:14px;--line:var(--a);box-shadow:0 8px 24px #0002}
+article+article{--line:var(--b)}
+article>div{text-align:left;min-width:80px}
+label{display:flex;align-items:center;gap:8px;letter-spacing:2px;color:#dfdfe9;font-weight:600;font-size:12px}
+label svg{stroke:var(--line);stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round}
+output{display:block;font:500 30px/1.2 "Segoe UI",sans-serif;letter-spacing:-1px;margin-top:5px;font-variant-numeric:tabular-nums}
+output span{font-size:18px;margin-left:4px;color:#c5c6de}
+.chart{width:59%;height:58px;overflow:visible;color:var(--line)}
+.chart line{stroke:#ffffff17;stroke-width:1;stroke-dasharray:3 3}
+.chart polyline{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.chart circle{fill:currentColor;filter:drop-shadow(0 0 4px currentColor)}
+stop{stop-color:currentColor}
+@media(max-height:650px){time{font-size:78px}header,footer{margin:14px 0}section{margin-top:24px}article{padding:10px 18px}nav{margin-top:12px}p{margin:7px 0 18px}}
+@media(max-width:620px){article{padding:10px;gap:4px}section{gap:8px;width:100%}article>div{min-width:65px}output{font-size:24px}a{padding:9px 10px}}
+</style>
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:dark}
+body{--glass:#10131fbe;--a:#e1dbff;--b:#86ebdf;--dim:.28;isolation:isolate;overflow-x:hidden}
+.sky,canvas{z-index:-3}#wall,#veil{position:fixed;inset:0;pointer-events:none;z-index:-2}
+#wall{background:center/cover no-repeat}
+#veil{z-index:-1;background:linear-gradient(180deg,#04061063,transparent 30%,transparent 60%,#04061177),rgb(2 5 13 / var(--dim))}
+body.photo header,body.photo footer,body.photo p{text-shadow:0 1px 5px #000a}
+body.photo time{background:none;color:white;text-shadow:0 4px 30px #04040ab0}
+body.samurai{--glass:#121215c9}
+body.samurai #wall{background-position:72% center}
+body.samurai main{margin-right:15vw}
+body.samurai article{--line:#efafb1}body.samurai article+article{--line:#e6e5ec}
+form,nav a,article,#customize{background:linear-gradient(105deg,#ffffff0b,#fff0),var(--glass);backdrop-filter:blur(15px);border:1px solid #ffffff30;box-shadow:0 4px 22px #0002}
+main{width:min(720px,92vw);margin:18px 0}
+form{max-width:620px;margin:auto}time{font-size:clamp(72px,13vh,124px)}
+#search{--cta:var(--a);--caption:#111323;background:linear-gradient(110deg,#ffffff0b,#ffffff02),var(--glass);border-radius:24px;
+ box-shadow:inset 0 1px 0 #ffffff0d,0 8px 26px #05061226;transition:border-color .2s,box-shadow .2s}
+.samurai #search{--cta:#cb303d;--caption:#fff;--ring:#ff9198}
+#search:focus-within{border-color:var(--ring,var(--cta));box-shadow:0 0 0 3px color-mix(in srgb,var(--ring,var(--cta)) 16%,transparent),0 12px 36px #08080b38}
+#engineBox{display:flex;align-items:center;justify-content:center;gap:7px;position:relative;width:56px;height:42px;border-radius:17px}
+#engineBox:hover,#engineBox:focus-within{background:#ffffff12}
+#engineBox svg{width:13px;height:13px;color:#cccdd4}
+#engineMark{font:bold 23px/1 "Segoe UI",sans-serif;letter-spacing:-1px}
+#engineMark[data-engine="0"]{background:conic-gradient(from -48deg,#ff6059 0 25%,#72abff 25% 51%,#52d78a 51% 76%,#ffcb49 76% 88%,#ff6059 88%);color:transparent;background-clip:text}
+#engineMark[data-engine="1"]{color:#ff6966}#engineMark[data-engine="2"]{color:#ff996d}#engineMark[data-engine="3"]{color:#57d9c9}
+#provider{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+#provider option{background:#20222b;color:white;font:15px "Segoe UI",sans-serif}
+#query{border-left:1px solid #ffffff30;padding:0 0 0 16px;font-size:16px;line-height:24px;height:24px;color:#fff;caret-color:var(--ring,var(--cta))}
+#query::placeholder{color:#d2d3dc}
+#search button{display:inline-flex;align-items:center;justify-content:center;flex:none;transform:none;transition:background .16s,filter .16s,box-shadow .16s}
+#go{width:auto;height:44px;padding:0 20px;gap:8px;font-size:15px;font-weight:600;line-height:1;color:var(--caption);background:linear-gradient(#ffffff15,transparent),var(--cta);
+ border-radius:17px;box-shadow:inset 0 1px 0 #ffffff30,0 3px 8px #0002}
+#go svg,#erase svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+#go:hover{filter:brightness(1.13);box-shadow:inset 0 1px 0 #ffffff30,0 2px 14px color-mix(in srgb,var(--cta) 27%,transparent)}
+#go:active{filter:brightness(.91)}
+#erase{width:30px;height:30px;background:none;color:#b9bbc6}
+#erase:hover{background:#ffffff14;color:#fff}
+#query:placeholder-shown+#erase{display:none}
+@media(max-width:500px){#search{gap:5px}#query{font-size:14px;padding-left:9px}#go{width:46px;padding:0}#go span{display:none}#engineBox{width:46px}}
+#hero{margin:0 auto 30px}#hero p{margin:9px 0 0;font-weight:500;letter-spacing:.5px}
+section{margin-top:32px;width:100%;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
+article{min-width:0;gap:4px;padding:15px 16px;border-radius:20px;align-items:center}
+.chart{width:53%;min-width:30px}
+#extras{margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+#extras article{flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;min-height:171px;gap:10px}
+#extras article:only-child{width:min(100%,360px);justify-self:center}
+#extras label{letter-spacing:.6px;font-size:13px;font-weight:500}
+textarea{width:100%;min-height:110px;flex:1;background:transparent;color:#fff;resize:none;font:15px/1.5 "Segoe UI",sans-serif;border:0;outline-color:var(--a);border-top:1px solid #ffffff1a;padding:10px 0}
+textarea::placeholder{color:#c4c6d1}
+#focus{font-size:39px;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-1px;text-align:center;margin:auto}
+#extras button,#customize,dialog button{background:#ffffff0d;color:white;border:1px solid #ffffff19;border-radius:11px;width:auto;height:auto;font-size:13px;font-weight:500;padding:8px 13px}
+#extras button:hover,dialog button:hover,button#customize:hover{background-color:#ffffff20;transform:none;filter:none}
+#extras button{padding:7px 10px}
+#focusControls,.flex{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#extras #start{background:var(--a);color:#171421;flex:1}
+#extras #month{font-size:14px;font-weight:600;letter-spacing:0;text-transform:capitalize}
+#extras .monthArrow{border:none;background:none;padding:0 7px;font:20px Arial}
+#days{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;gap:2px;font:12px/1.6 "Segoe UI",sans-serif}
+#days span{width:21px;text-align:center}#days .day{color:#b4bfce}#days .today{color:#171421;background:var(--a);border-radius:8px;font-weight:bold}
+body.simple *{backdrop-filter:none!important;transition:none!important;text-shadow:none!important;filter:none!important}
+.sleeping #wall{background-image:none!important}
+.lite .nativeOnly{display:none!important}
+body:has(#extras:not([hidden])) :is(header,footer){margin:clamp(10px,2vh,22px) 0}
+body:has(#extras:not([hidden])) main{margin:8px 0}
+body:has(#extras:not([hidden])) #hero{margin-bottom:20px}
+body:has(#extras:not([hidden])) #meters{margin-top:20px}
+.simple{--glass:#121522ed}
+#customize{display:flex;gap:9px;align-items:center;background:var(--glass);padding:11px 17px;border-radius:25px;font-size:14px}
+#customize svg,#extras svg,dialog svg{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+dialog{position:fixed;inset:12px 12px 12px auto;margin:0;padding:0;width:min(394px,calc(100vw - 24px));height:max-content;max-height:calc(100vh - 24px);color:#fafaff;box-shadow:0 18px 84px #0007;border:1px solid #ffffff25;border-radius:23px;background:#191a24;scrollbar-color:#55566a transparent;scrollbar-width:thin}
+dialog::backdrop{background:#06061130}
+.dialogHead{position:sticky;top:0;background:#191a24;padding:20px 20px 14px;z-index:3}
+.dialogHead b{font-size:21px;letter-spacing:-.4px}#close{font-size:24px;padding:0 9px;line-height:30px}
+#switch{display:flex;background:#0f1018;border-radius:13px;padding:4px;gap:4px;margin-top:18px}
+#switch button{flex:1;background:none;border:0;outline:none;color:#b1b1c6;font-size:14px}
+#switch button.on{background:#39394e;color:white}
+#switch button:focus-visible,dialog button:focus-visible{outline:2px solid var(--a)}
+.pane{padding:1px 20px 20px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;min-width:0}
+.gallery button{outline:none;padding:0;width:100%;aspect-ratio:1.72;position:relative;overflow:hidden;border:1px solid #ffffff24;background-color:#080918;text-align:left;display:block;border-radius:13px}
+.gallery .chosen{outline:2px solid var(--a);outline-offset:1px}
+.tile img,.art{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block}
+.art{background:radial-gradient(ellipse at 10% 110%,#7753da,transparent 67%),radial-gradient(ellipse at 95% 0%,#2d7a93,transparent 66%),#18152b}
+.solid{background:#2b3044}
+#gallery .tile span{display:block;position:absolute;inset:auto 0 0;background:linear-gradient(#0000,#050713e3);padding:28px 10px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chosen:after{content:'✓';position:absolute;top:8px;right:9px;padding:1px 5px;background:var(--a);color:#151724;border-radius:50%}
+.tile .remove{position:absolute;right:6px;bottom:6px;aspect-ratio:1;width:25px;background:#151523de;text-align:center;font-size:17px}
+#upload{background:#292c40;border:1px dashed #7e799a;display:flex;align-items:center;justify-content:center;gap:9px;color:#dedaff;width:100%;padding:12px;margin:12px 0 6px;font-size:14px}
+small{display:block;font:12px/1.5 "Segoe UI",sans-serif;color:#acaec2}#help{margin-bottom:13px}
+.pane label,.line{display:flex;gap:12px;align-items:center;justify-content:space-between;letter-spacing:0;text-align:left;color:#f0f0f9;font-size:14px;font-weight:400;border-top:1px solid #ffffff12;min-height:45px;padding:7px 0}
+.pane label{cursor:pointer}.pane input[type=checkbox]{appearance:none;flex:none;width:38px;height:22px;border-radius:16px;background:#43455a;margin:0;cursor:pointer}
+.pane input[type=checkbox]:checked{background:var(--a)}.pane input[type=checkbox]:before{display:block;content:'';margin:3px;width:16px;height:16px;background:white;border-radius:50%}.pane input:checked:before{transform:translateX(16px);background:#191829}
+input[type=range]{accent-color:var(--a);max-width:135px}
+#palette{display:flex;gap:12px}#palette button{padding:0;width:24px;height:24px;background:linear-gradient(135deg,var(--x),var(--y));border-radius:50%}
+#palette button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+.groupTitle{font-size:12px;color:#b4b8ce;letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 7px}
+#more{margin-top:12px;width:100%;padding:11px}
+@media(max-height:700px){main{margin:8px 0}section{margin-top:18px}#hero{margin-bottom:18px}}
+@media(max-width:900px){body.samurai main{margin-right:0}#meters{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:580px){#meters{grid-template-columns:repeat(auto-fit,minmax(116px,1fr))}.chart{display:none}header,footer{letter-spacing:.5px}}
+</style>
+<div class="sky"></div><canvas></canvas><div id="wall"></div><div id="veil"></div>
+<header><b><img src="melan-logo.png" alt="">Melan</b><span id="zone"></span></header>
+<main>
+<div id="hero"><time></time><p></p></div>
+<form id="search" role="search" action="https://www.google.com/search">
+<div id="engineBox"><span id="engineMark" aria-hidden="true" data-engine="0">G</span>
+<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<select id="provider" aria-label="Поисковая система" title="Выбрать поисковую систему"><option>Google</option><option>Яндекс</option><option>DuckDuckGo</option><option>Bing</option></select></div>
+<input id="query" name="q" placeholder="Поиск в Google" aria-label="Поиск в Google" required autocomplete="off" enterkeyhint="search">
+<button id="erase" type="button" aria-label="Очистить запрос" title="Очистить запрос"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button id="go" type="submit" aria-label="Найти"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="M16 16l5 5"/></svg><span>Найти</span></button></form>
+<nav>
+<a href="https://youtube.com"><svg width="22" height="16"><rect width="22" height="16" rx="5" fill="#ff344e"/><path d="M9 4L16 8L9 12Z" fill="white"/></svg>YouTube</a>
+<a href="https://github.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="white"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
+<a href="https://ya.ru"><strong style="color:#ff6969">Я</strong>Яндекс</a>
+<a href="https://mail.google.com"><svg width="19" height="16" viewBox="0 0 20 16" stroke-width="3.1" fill="none"><path stroke="#69aaff" d="M2 15V3"/><path stroke="#57c88a" d="M18 15V3"/><path stroke="#ff6868" d="M1 2L10 9L19 2"/></svg>Gmail</a>
+</nav>
+<section id="meters" aria-label="Загрузка системы">
+<article title="Загрузка всех ядер процессора">
+<div><label for="cpu"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22"/></svg>CPU</label><output id="cpu">—</output></div></article>
+<article title="Загрузка самого занятого блока GPU">
+<div><label for="gpu"><svg width="20" height="18" viewBox="0 0 26 24"><rect x="3" y="5" width="21" height="13" rx="2"/><path d="M1 3H3V21M8 18V21H16V18"/><circle cx="9" cy="11.5" r="2.7"/><circle cx="18" cy="11.5" r="2.7"/></svg>GPU</label><output id="gpu">—</output></div></article>
+<article title="Занято физической памяти"><div><label for="ram"><svg width="20" height="18" viewBox="0 0 24 24"><path d="M2 5h20v12H2zM5 8v5m4-5v5m4-5v5m4-5v5M5 17v3m4-3v3m4-3v3m4-3v3"/></svg>RAM</label><output id="ram">—</output></div></article>
+</section>
+<section id="extras" hidden>
+<article id="notes" hidden><label for="memo"><svg viewBox="0 0 24 24"><path d="M4 3h16v13l-5 5H4zM15 21v-5h5M8 8h8M8 12h5"/></svg>Заметка</label><textarea id="memo" maxlength="4000" placeholder="Записать мысль…"></textarea></article>
+<article id="timer" hidden><label><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14V9M9 2h6M12 2v4M18 7l2-2"/></svg>Фокус</label>
+<div id="focus">25:00</div><div id="focusControls"><button id="start">Начать</button><button id="reset">Сбросить</button></div></article>
+<article id="calendar" hidden><div class="flex"><button id="prev" class="monthArrow" aria-label="Предыдущий месяц">‹</button><div id="month"></div><button id="next" class="monthArrow" aria-label="Следующий месяц">›</button></div><div id="days"></div></article>
+<article id="todo" hidden><label>Задачи <span id="todoCount"></span></label>
+<div class="taskEntry"><input id="taskText" maxlength="160" placeholder="Что сделать?" aria-label="Новая задача"><button id="taskAdd" aria-label="Добавить задачу">+</button></div><div id="tasks"></div></article>
+<article id="calc" hidden><label>Калькулятор</label><input id="expression" placeholder="1250 × 3" aria-label="Выражение" maxlength="80" autocomplete="off"><div id="answer">0</div><div id="operations"></div></article>
+<article id="world" hidden><label>Мировое время</label><select id="city" aria-label="Часовой пояс"></select><div id="worldTime"></div><span id="worldDate"></span></article>
+</section></main>
+<footer><span id="theme"></span><button id="customize"><svg viewBox="0 0 24 24"><path d="M4 7h3m5 0h8M4 17h8m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Настроить</button></footer>
+<dialog id="custom" aria-label="Оформление новой вкладки">
+<div class="dialogHead"><div class="flex"><b>Новая вкладка</b><button id="close" aria-label="Закрыть">×</button></div>
+<div id="switch"><button id="tabWall" class="on">Обои</button><button id="tabWidgets">Виджеты</button></div></div>
+<div class="pane" id="wallPane"><div class="gallery" id="gallery"></div>
+<button id="upload"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg>Загрузить свои обои</button>
+<input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<small id="help" role="status">JPG, PNG или WebP до 20 МБ. Хранятся на устройстве.</small>
+<label>Затемнение <input id="dim" type="range" min="0" max="80" step="5" value="25"><span id="percent"></span></label>
+<div class="line">Цвет акцента<div id="palette"></div></div>
+<label>Случайные обои на новой вкладке<input type="checkbox" id="shuffle"></label></div>
+<div class="pane" id="widgetPane" hidden>
+<button id="arrange" style="background:var(--a);color:#141523;width:100%;margin-bottom:10px">Расположить виджеты</button>
+<div class="groupTitle">На главной</div>
+<label>Часы и дата<input type="checkbox" id="showClock"></label>
+<label>Быстрые ссылки<input type="checkbox" id="links"></label>
+<label>Заметка<input type="checkbox" id="showNotes"></label>
+<label>Таймер фокусировки · 25 минут<input type="checkbox" id="showTimer"></label>
+<label>Календарь<input type="checkbox" id="showCalendar"></label>
+<label>Список задач<input type="checkbox" id="showTasks"></label>
+<label>Калькулятор<input type="checkbox" id="showCalc"></label>
+<label>Мировое время<input type="checkbox" id="showWorld"></label>
+<div class="nativeOnly"><div class="groupTitle">Показатели компьютера</div>
+<label>Процессор · CPU<input type="checkbox" id="showCpu"></label>
+<label>Видеокарта · GPU<input type="checkbox" id="showGpu"></label>
+<label>Оперативная память · RAM<input type="checkbox" id="showRam"></label>
+<button id="more">Настройки производительности ↗</button></div>
+</div></dialog>
+<style>
+#layoutBar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10000;display:flex;align-items:center;gap:12px;padding:9px 13px;background:#191a26;color:white;border:1px solid #ffffff27;border-radius:20px;box-shadow:0 10px 40px #0006;font-size:14px;white-space:nowrap}
+#layoutBar button{background:#ffffff10;border:0;border-radius:12px;padding:9px 14px;font:inherit;width:auto;height:auto;color:white}
+#extras :is(input[type=text],input:not([type]),select){width:100%;flex:0 1 auto;padding:8px 10px;background:#08091377;color:#fff;border:1px solid #ffffff20;border-radius:10px;font-size:14px;outline-color:var(--a)}
+#extras select option{background:#22232b}#extras .taskEntry,#tasks div,#operations{display:flex;align-items:center;gap:5px}
+#extras #taskAdd,#extras #operations button:last-child{background:var(--a);color:#14141c}
+#tasks{max-height:110px;overflow:auto}#tasks span{flex:1;font-size:14px;overflow-wrap:anywhere}#tasks input{flex:none;accent-color:var(--a)}
+#tasks input:checked+span{text-decoration:line-through;opacity:.5}
+#extras #tasks button{padding:3px 6px;border:0;background:transparent}#todoCount,#worldDate{color:#c6c7d4;font-size:12px}
+#worldTime,#answer{font-size:30px;font-weight:500;line-height:1.25;font-variant-numeric:tabular-nums;overflow-x:auto;overflow-y:hidden;flex-shrink:0}
+#answer{text-align:right;font-size:23px}#extras #operations button{flex:1;padding:5px 0}
+#layoutBar #doneLayout{background:var(--a);color:#181722}
+.arranging .tile{outline:2px dashed #ffffff80;outline-offset:3px;border-radius:18px;cursor:move;touch-action:none;user-select:none;position:relative}
+.arranging .tile>*{pointer-events:none}
+.arranging .tile:hover,.arranging .tile.moving{outline:2px solid var(--a);z-index:999}
+.arranging .tile:after{content:'↘';position:absolute;bottom:-6px;right:-6px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--a);color:#141523;cursor:nwse-resize;font:700 17px Segoe UI}
+.arranging footer{visibility:hidden}
+@media(max-width:700px){#layoutBar span{display:none}}
+</style>
+<div id="layoutBar" hidden><span>Перетащите блок · ↘ размер</span><button id="resetLayout">Сбросить</button><button id="cancelLayout">Отмена</button><button id="doneLayout">Готово</button></div>
+<script>/*HOME_SCRIPT*/</script></html>

@@ -1,0 +1,17 @@
+*.exe
+*.dll
+*.zip
+*.dpapi
+*.pfx
+*.pem
+.env
+SetupTools/
+network/
+filters/
+tests/*
+!tests/Layout.cs
+!tests/Layout.ps1
+!tests/WebViewTest.cs
+!tests/WebCheck.ps1
+update.txt
+update.sig

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melan</title>
+<style>
+:root{color-scheme:dark;--ink:#f3f4fd;--sub:#aaaec4;--line:#ffffff16;--a:#c4b8ff;--b:#76e3d6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#282448 0,transparent 39%),radial-gradient(ellipse at 100% 1%,#112f39 0,transparent 29%),#0e1019;color:var(--ink);font:15px/1.5 "Segoe UI",sans-serif}
+button,select,input{font:inherit;color:inherit}button,select,a{cursor:pointer}button,select,.button{border:1px solid var(--line);border-radius:11px;background:#ffffff09;transition:background .16s,border-color .16s}button,select,.button{padding:9px 14px}button:hover,.button:hover,select:hover{background:#ffffff18;border-color:#ffffff30}
+button:disabled{opacity:.42;cursor:default}select option{background:#202232}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;padding:24px 40px 58px;margin:auto}header,.brand,nav,.line,.row,.tools,.lead,.title,.search{display:flex;align-items:center}header,.line,.lead,.row{justify-content:space-between;gap:14px}
+header{margin-bottom:34px}.brand{gap:10px;font-size:21px;font-weight:650;letter-spacing:-.4px}.brand img{width:42px}
+nav{padding:4px;background:#0d0f1980;border:1px solid var(--line);border-radius:15px;gap:4px}nav button{background:transparent;border:0;color:var(--sub);padding:8px 16px;font-weight:500}nav button.on{background:#383750;color:#f4f0ff;box-shadow:0 1px 5px #0003}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3.3vw,40px);font-weight:620;letter-spacing:-1.3px;line-height:1.18}
+.lead{margin-bottom:24px;flex-wrap:wrap}.lead p{margin-top:7px}.search{border:1px solid #ffffff24;background:#08091366;border-radius:15px;padding:0 16px;gap:12px;min-width:270px;flex:0 1 338px}.search:focus-within{border-color:var(--a)}
+.search input{background:none;border:0;width:100%;outline:0;padding:13px 0}.search svg{color:#babbd2;flex-shrink:0}input::placeholder{color:#979cb6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+article{border:1px solid var(--line);border-radius:22px;background:linear-gradient(128deg,#ffffff06,transparent),#191c2aed;padding:23px 24px;box-shadow:0 10px 24px #04040a16;min-width:0}
+article.wide{grid-column:1/-1}.title{gap:13px;margin:0 0 17px}.symbol{width:40px;height:40px;display:grid;place-items:center;flex-shrink:0;border-radius:13px;background:#ab95ff1e;color:var(--a)}.mint{color:var(--b);background:#69f1d01a}.orange{color:#ffb890;background:#ffb89019}.blue{color:#8ac2ff;background:#8ac2ff19}
+svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}h2{font-size:19px;font-weight:600;letter-spacing:-.4px}
+p,small,footer{color:var(--sub);font-size:14px}.row{padding:14px 0;border-top:1px solid var(--line)}.row:last-child{padding-bottom:0}
+.tools{flex-wrap:wrap;gap:9px;margin-top:18px}.primary{background:var(--a);border-color:transparent;color:#19162a;font-weight:600}.primary:hover{background:#d6cdff}.link{color:var(--a);background:transparent;border:0;padding:6px 0}.link:hover{background:transparent;color:#ddd5ff}.red{color:#ffabae}
+.sub{font-size:13px;display:block;color:var(--sub);margin-top:2px}small{display:block}.row select{max-width:56%}
+input[type=checkbox]{accent-color:var(--a);width:18px;height:18px;flex-shrink:0;margin:0;cursor:pointer}
+.toggle{appearance:none;display:inline-block;width:38px!important;height:22px!important;border-radius:50px;background:#464b64;transition:.16s}.toggle:checked{background:var(--b)}
+.toggle:before{content:"";display:block;width:16px;height:16px;margin:3px;background:#fafaff;border-radius:50%;transition:.16s}.toggle:checked:before{transform:translateX(16px);background:#113839}
+#privacy{background:linear-gradient(114deg,#201f35,#191d2d 67%)}.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.checks label{background:#0b0d1666;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;gap:11px;padding:13px;cursor:pointer;font-size:14px}.checks label:has(:checked){background:#b09fff13;border-color:#b09fff80}
+#choices{max-height:184px;overflow:auto}#choices .row{padding:8px 0;font-size:13px}#choices span{overflow-wrap:anywhere}
+#blockSites{max-height:150px;overflow:auto}#blockSites span{overflow-wrap:anywhere}#blockSites .row{padding:8px 0;font-size:13px}
+#placement{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:16px}#placement button{font-size:13px;display:grid;justify-items:center;gap:7px;padding:12px 3px;color:#c3c6d9}#placement button.on{border-color:var(--a);background:#baabff17;color:var(--a)}
+.frame{width:34px;height:24px;border:1px solid currentColor;border-radius:5px;position:relative}.frame:before{content:"";background:currentColor;border-radius:2px;position:absolute;inset:3px auto 3px 3px;width:6px}
+#placement button:nth-child(2) i:before{left:auto;right:3px}#placement button:nth-child(3) i:before,#placement button:nth-child(4) i:before{width:auto;height:5px;right:3px;bottom:auto}#placement button:nth-child(4) i:before{top:auto;bottom:3px}
+#stores .search{max-width:100%;flex:1;margin:20px 0 0}.catalog{display:flex;flex-direction:column;align-self:stretch}.catalog .tools{margin-top:auto;padding-top:22px}.catalog p{margin-bottom:6px}.catalog.google{background:linear-gradient(130deg,#252442,#212331)}.catalog.edge{background:linear-gradient(130deg,#18333f,#192431)}
+.edge .primary{background:var(--b)}.edge .primary:hover{background:#92eddf}.row strong{overflow-wrap:anywhere;font-weight:550}.row .tools{margin:0;flex-shrink:0}.row button{font-size:14px}
+footer{padding-top:25px;display:flex;gap:12px;justify-content:space-between;font-size:12px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#171727;box-shadow:0 8px 40px #0007;padding:12px 22px;border-radius:14px;font-weight:550;z-index:5}
+[hidden]{display:none!important}@media(max-width:840px){.wrap{padding:20px 22px}.grid{grid-template-columns:1fr}.checks{grid-template-columns:repeat(2,1fr)}.lead .search{flex:1}.lead{align-items:flex-start;flex-direction:column}.lead .search{width:100%}.row{flex-wrap:wrap}}@media(max-width:560px){header,.line{flex-wrap:wrap}.checks{grid-template-columns:1fr}article{padding:18px}.wrap{padding:15px}}
+nav{flex-wrap:wrap}nav button{white-space:nowrap}
+#passwords .grid{grid-template-columns:1.55fr 1fr}
+#passwords article{align-self:stretch}
+#passwords .step{display:flex;align-items:flex-start;gap:14px;padding:17px 0;border-top:1px solid var(--line)}
+.step b{font-size:13px;font-weight:600;min-width:28px;line-height:28px;border-radius:10px;text-align:center;background:#a892ff20;color:var(--a)}
+.step div{min-width:0}.step p{margin:5px 0 0}.step strong{font-weight:600}
+#passwords code,kbd{display:inline-block;font:13px Consolas,monospace;color:#e0e0fc;background:#0e1020a8;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-top:10px;overflow-wrap:anywhere;user-select:all;max-width:100%}
+#passwords .safe{background:linear-gradient(145deg,#173239,#191c2a 76%)}
+#passwords .safe p{margin:10px 0 18px}
+#importResult{padding:14px 16px;border:1px solid #76e3d644;background:#76e3d610;color:#a6eee4;border-radius:12px;margin:12px 0}
+#passwords .notice{color:#f4c49b;margin:14px 0 0;font-size:13px}
+@media(max-width:850px){#passwords .grid{grid-template-columns:1fr}header{flex-wrap:wrap;gap:14px}nav button{padding:8px 11px}}
+#groups .collection{padding:21px;background:linear-gradient(145deg,color-mix(in srgb,var(--tone) 10%,#191c2a),#191c2a 74%);border-top:2px solid var(--tone)}
+.collection .symbol{background:#ffffff0b;color:var(--tone);font-weight:650}.collection h2{flex:1;overflow-wrap:anywhere}
+.siteRow{display:flex;align-items:center;border-top:1px solid var(--line);padding:7px 0;gap:6px}
+.siteRow button:first-child{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;background:transparent;border:0}
+.siteRow button:first-child:hover{color:var(--tone);background:#ffffff09}
+#groupForm{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 24px}#groupForm input{background:#10121e;border:1px solid #ffffff24;border-radius:12px;padding:12px 16px;flex:1;min-width:180px}
+#candidate{color:var(--b);overflow-wrap:anywhere;margin-bottom:16px}
+*{scrollbar-color:#514e68 #141621;scrollbar-width:thin}::selection{background:#564580;color:white}
+</style>
+<body><div class="wrap">
+<header><div class="brand"><img src="melan-logo.png" alt="">Melan</div><nav><button data-cmd="settings">Настройки</button><button data-cmd="accounts">Пароли</button><button data-cmd="passwords">Импорт паролей</button><button data-cmd="store">Расширения</button></nav></header>
+<main id="groups" hidden>
+<div class="lead"><div><h1>Подборки ссылок</h1><p>Чтобы сохранить ссылку, нажмите правой кнопкой на вкладку и выберите «Сохранить в подборку ссылок».</p></div></div>
+<p id="candidate"></p>
+<form id="groupForm"><input maxlength="60" required id="groupName" placeholder="Название группы" aria-label="Название группы"><button class="primary" id="createGroup">Создать группу</button><button type="button" id="cancelRename" hidden>Отмена</button></form>
+<div class="grid" id="collection"></div>
+</main>
+<main id="settings" hidden>
+<div class="lead"><div><h1>Настройки</h1><p>Изменения сохраняются автоматически</p></div>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="filter" type="search" placeholder="Найти настройку" aria-label="Поиск настроек"></label></div>
+<div class="grid">
+<article data-tags="фон фото обои кастомизация виджеты календарь таймер заметки оперативная память cpu gpu ram домашняя">
+<div class="title"><span class="symbol mint"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M4 17l5-4 3 2 4-5 5 6"/></svg></span><h2>Новая вкладка</h2></div>
+<button class="primary" data-cmd="customize" style="width:100%;margin-bottom:13px">Выбрать обои и виджеты</button>
+<label class="row">Цвет акцента<select id="theme"><option>Полярное сияние</option><option>Закат</option><option>Лагуна</option></select></label>
+<label class="row">Датчики CPU, GPU и RAM<input class="toggle" type="checkbox" id="widgets"></label>
+<label class="row">Быстрые ссылки<input class="toggle" type="checkbox" id="shortcuts"></label>
+</article>
+<article data-tags="производительность оптимизация память экономия скорость фоновые вкладки батарея нагрузка">
+<div class="title"><span class="symbol orange"><svg viewBox="0 0 24 24"><path d="M3 17a10 10 0 1 1 18 0M12 14l5-6M5 19h14"/><circle cx="12" cy="14" r="1"/></svg></span><h2>Производительность</h2></div>
+<label class="row">Сон фоновых вкладок<input class="toggle" type="checkbox" id="economy"></label>
+<label class="row">Засыпать через<select id="delay"><option>30 секунд</option><option>2 минуты</option><option>5 минут</option><option>15 минут</option></select></label>
+<label class="row">Обновлять датчики<select id="interval"><option>Каждые 1,5 с</option><option>Каждые 3 с</option><option>Каждые 6 с</option></select></label>
+<label class="row">Видео<select id="videoMode"><option>Авто</option><option>Совместимость</option><option>Без GPU</option></select></label><small>Если видео мерцает, выберите «Совместимость» или «Без GPU». Перезапустите все окна Melan.</small>
+<label class="row">Упростить эффекты<input class="toggle" type="checkbox" id="effects"></label>
+<label class="row">Лимит CPU<select id="cpuCap"><option>Без лимита</option><option>10 %</option><option>25 %</option><option>50 %</option><option>75 %</option><option>90 %</option></select></label>
+<label class="row">Лимит RAM<select id="ramCap"><option>Без лимита</option><option>1 ГБ</option><option>2 ГБ</option><option>4 ГБ</option><option>8 ГБ</option><option>16 ГБ</option></select></label>
+<label class="row">Строгий лимит RAM<input id="strictRam" class="toggle" type="checkbox"></label>
+<small id="limitInfo" style="color:#85dfce"></small>
+<small>Мягкий режим усыпляет фоновые вкладки. Строгий ограничивает выделение памяти в Windows и может вызвать сбой страницы. Оба лимита действуют на все окна Melan.</small>
+</article>
+<article class="wide" data-tags="панели кнопки инструменты адресная строка оформление цвет ширина">
+<div class="line"><h2>Панели браузера</h2><button id="panelReset">По умолчанию</button></div>
+<div id="panelOptions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:18px 0">
+<label>Верхняя панель<select id="topTone"></select></label>
+<label>Панель вкладок<select id="railTone"></select></label>
+<label>Ширина боковой панели<select id="railSize"><option>250</option><option>318</option><option>390</option></select></label>
+<label>Адресная строка<select id="urlSize"><option value="43">Короткая</option><option value="59">Обычная</option><option value="80">Широкая</option></select></label>
+</div>
+<style>#panelOptions select{display:block;width:100%;margin-top:8px}#toolsEdit>div{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}#toolsEdit span{display:inline-flex;align-items:center;background:#ffffff09;border:1px solid var(--line);border-radius:11px;padding:4px}#toolsEdit button{padding:4px 8px;min-height:28px;height:auto;background:none;border:0}#toolsEdit button:hover{background:#ffffff19}#toolsEdit button:disabled{opacity:.3}#toolsEdit label{padding:0 6px;cursor:pointer}#toolsEdit input{accent-color:#bcaeff;vertical-align:middle}</style>
+<div id="toolsEdit"></div>
+</article>
+<article class="wide" data-tags="обновление версия github">
+<div class="line"><h2 id="appVersion">Melan</h2><button id="checkRelease" data-cmd="checkRelease">Проверить обновления</button></div>
+<div class="line"><span id="releaseStatus"></span><button class="primary" hidden id="installRelease" data-cmd="installRelease">Установить обновление</button></div>
+<label><input type="checkbox" id="autoCheck"> Проверять GitHub каждые 6 часов</label>
+</article>
+<article id="privacy" class="wide" data-tags="кеш кэш чистка удалить стереть конфиденциальность безопасность">
+<div class="line"><div class="title" style="margin:0"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5zM8 11l3 3 5-5"/></svg></span><h2>Очистка данных</h2></div>
+<select id="period" aria-label="Период очистки"><option>Последний час</option><option>Последние сутки</option><option>Последние 7 дней</option><option selected>Всё время</option></select></div>
+<div class="checks">
+<label><input type="checkbox" checked>Кэш страниц и картинок</label>
+<label><input type="checkbox">История посещений</label>
+<label><input type="checkbox">Файлы cookie</label>
+<label><input type="checkbox">Данные сайтов</label>
+<label><input type="checkbox">История загрузок</label>
+<button id="selectAllData" type="button">Выбрать всё</button>
+</div>
+<div class="line"><p id="warning">Пароли и скачанные файлы сохранятся.</p><button id="clear" class="primary">Очистить выбранное</button></div>
+</article>
+<article class="wide" data-tags="блокировка рекламы melanblock adblock меланблок трекеры отпечатки cookies память экономия сон вкладок">
+<div class="line"><div class="title" style="margin:0"><span class="symbol mint"><svg viewBox="0 0 24 24"><path d="M12 2l9 4-1 8q-1 4-8 8-7-4-8-8L3 6zM8 14V8l4 4 4-4v6"/></svg></span><div><h2>MelanBlock</h2><small id="blockState"></small></div></div>
+<button data-cmd="block">Настроить защиту</button></div>
+<div id="counts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0"></div>
+<small>Заблокированные запросы во всех окнах с момента обновления Melan</small>
+<div id="blockSites"></div>
+</article>
+<article data-tags="копия восстановление вкладки пароли">
+<div class="title"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/></svg></span><h2>Melan Sync</h2></div>
+<p>Вкладки, подборки, настройки браузера и блокнот. Пароли можно включить отдельно.</p>
+<small>Локальная копия для этой учётной записи Windows на этом ПК. Загруженные обои, данные сайтов и прокси в неё не входят.</small>
+<div class="tools"><button class="primary" data-cmd="backup">Создать копию</button><button data-cmd="restore">Восстановить…</button></div>
+</article>
+<article data-tags="память заметки нагрузка диспетчер буст">
+<div class="title"><span class="symbol mint"><svg viewBox="0 0 24 24"><path d="M2 12h5l4-9 4 18 3-9h4"/></svg></span><h2>Инструменты</h2></div>
+<p>Проверьте нагрузку вкладок и приостановите фоновые страницы с помощью Melan Boost.</p>
+<div class="tools"><button data-cmd="manager">Диспетчер вкладок</button><button data-cmd="notebook">Блокнот</button></div>
+</article>
+<article data-tags="вкладки боковая панель оформление стартовая страница">
+<div class="title"><span class="symbol mint"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M6 8v1m0 3v1"/></svg></span><h2>Панель вкладок</h2></div>
+<div id="placement"><button><i class="frame"></i>Слева</button><button><i class="frame"></i>Справа</button><button><i class="frame"></i>Сверху</button><button><i class="frame"></i>Снизу</button></div>
+<p>Боковая панель раскрывается при наведении. Быстрый выбор положения — Ctrl + Shift + S.</p>
+</article>
+<article data-tags="сеть vpn впн прокси ssh socks5 vless http https адрес домены исключения">
+<div class="title"><span class="symbol blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></span><div><h2>VPN и прокси</h2><small id="network">Загрузка…</small></div></div>
+<div id="choices"></div>
+<div class="tools"><button data-cmd="network">Подключение</button><button data-cmd="sites" id="sites">Список сайтов</button><button class="link red" id="forget" data-cmd="forget">Забыть</button></div>
+</article>
+<article data-tags="csv пароль авторизация логин импорт перенос автозаполнение">
+<div class="title"><span class="symbol mint"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="M12 11l9-9m-4 4 3 3m-6 0 2 2"/></svg></span><h2>Пароли</h2></div>
+<p>Импортируйте аккаунты из CSV и подставляйте их на сайтах по Ctrl + Shift + L.</p>
+<div class="tools"><button class="primary" data-cmd="accounts">Пароли</button><button data-cmd="passwords">Импорт паролей</button></div>
+</article>
+<article data-tags="поиск дополнения плагины магазин">
+<div class="title"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></span><h2>Поиск и расширения</h2></div>
+<label class="row">Поисковая система<select id="engine"><option>Google</option><option>Яндекс</option><option>DuckDuckGo</option><option>Bing</option></select></label>
+<div class="row"><div>Магазин расширений<small>Google и Microsoft</small></div><button data-cmd="store">Открыть →</button></div>
+<button class="link" data-cmd="manage">Управление расширениями</button>
+</article></div><p id="empty" hidden>Ничего не найдено. Попробуйте другое слово.</p></main>
+<main id="passwords" hidden>
+<div class="lead"><div><h1>Импорт паролей</h1><p>Из другого браузера или менеджера паролей</p></div></div>
+<div class="grid">
+<article>
+<div class="title"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span><h2>Перенос из файла CSV</h2></div>
+<div class="step"><b>1</b><div><strong>Откройте настройки исходного браузера</strong><p>Найдите раздел «Пароли» или «Автозаполнение» и выберите экспорт.</p></div></div>
+<div class="step"><b>2</b><div><strong>Экспортируйте пароли</strong><p>Сохраните CSV вне облачных папок. Нужны столбцы url, username и password.</p></div></div>
+<div class="step"><b>3</b><div><strong>Выберите файл на этом компьютере</strong><p>Melan пропустит точные дубликаты и сохранит разные пароли к одной учётной записи.</p></div></div>
+<button id="importCsv" data-cmd="importCsv" class="primary">Выбрать файл CSV…</button>
+<p role="status" id="importResult" hidden></p>
+<p class="notice">В CSV пароли записаны открытым текстом. После проверки переноса удалите файл и очистите его из корзины.</p>
+</article>
+<article class="safe">
+<div class="title"><span class="symbol mint"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg></span><h2>Пароли Melan</h2></div>
+<p>Windows шифрует записи для вашей учётной записи. Очистка кэша и истории не затронет пароли.</p>
+<button data-cmd="accounts" id="accounts" disabled>Сохранённые аккаунты</button>
+<p id="vaultState">Проверяем хранилище…</p>
+<div class="row"><div>Как войти на сайт<br><kbd>Ctrl + Shift + L</kbd></div></div>
+<p>Откройте форму входа и нажмите сочетание клавиш. Выберите аккаунт и нажмите «Подставить». Войти нужно самостоятельно.</p>
+<p>Подстановка доступна только на исходном HTTPS-адресе с тем же доменом и портом.</p>
+</article>
+</div></main>
+<main id="stores" hidden>
+<div class="lead"><div><h1>Магазин расширений</h1><p>Введите название и выберите каталог. На странице расширения нажмите «Добавить» в панели Melan.</p>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Название или ссылка на расширение" aria-label="Название расширения"></label><button id="paste" class="primary" hidden style="margin-top:14px">Проверить и добавить по ссылке</button></div></div>
+<div class="grid">
+<article class="catalog google"><div class="title"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9M8.5 14 4 6m11.5 8-4.5 8"/></svg></span><h2>Chrome Web Store</h2></div><p>Официальный каталог Google Chrome</p>
+<div class="tools"><a class="button primary" id="google">Открыть каталог ↗</a></div></article>
+<article class="catalog edge"><div class="title"><span class="symbol mint"><svg viewBox="0 0 24 24"><path d="M4 13c4-8 13-6 14 0C11 9 9 22 21 15a10 10 0 1 1-3-11"/></svg></span><h2>Microsoft Edge Add-ons</h2></div><p>Официальный каталог Microsoft Edge</p>
+<div class="tools"><a class="button primary" id="edge">Открыть каталог ↗</a></div></article>
+<article class="wide"><div class="line"><h2>Мои расширения</h2><button data-cmd="folder">Добавить из папки…</button></div><div id="installed"><p>Загрузка…</p></div></article>
+</div><p style="margin-top:18px">Поддерживаются совместимые расширения Chromium. Обновления устанавливаются вручную.</p>
+</main>
+<footer><span>Melan</span></footer>
+</div>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],post=s=>window.chrome.webview.postMessage(s)
+const store=location.pathname==='/store',passwords=location.pathname==='/import',accounts=location.pathname==='/passwords',groups=location.pathname==='/groups'
+document.title=groups?'Группы сайтов':accounts?'Пароли':store?'Магазин расширений':passwords?'Импорт паролей':'Настройки'
+if(!accounts)$(groups?'#groups':store?'#stores':passwords?'#passwords':'#settings').hidden=false
+if(!groups)$('nav [data-cmd="'+(accounts?'accounts':store?'store':passwords?'passwords':'settings')+'"]').classList.add('on')
+const toolNames={side:'Панель',tabs:'Вкладки',back:'Назад',next:'Вперёд',refresh:'Обновить',home:'Домой',download:'Загрузки',extensions:'Расширения'}
+const panelInputs=all('#panelOptions select')
+for(const select of panelInputs.slice(0,2))['Графит','Ночь','Аметист','Хвоя','Вишня'].forEach((label,i)=>select.add(new Option(label,i)))
+let visibleTools=[]
+function savePanels(){post('panels:'+panelInputs.map(el=>el.value).concat(visibleTools.join(',')).join('|'))}
+panelInputs.forEach(el=>el.onchange=savePanels)
+$('#panelReset').onclick=()=>post('panels:0|0|318|59|'+Object.keys(toolNames).join(','))
+$('#autoCheck').onchange=e=>post(e.target.checked?'autoOn':'autoOff')
+function renderPanels(spec){
+ const options=spec.split('|')
+ panelInputs.forEach((el,i)=>el.value=options[i])
+ visibleTools=options[4].split(',').filter(Boolean)
+ const root=$('#toolsEdit')
+ root.replaceChildren()
+ for(const [title,keys] of [['Слева от адреса',Object.keys(toolNames).slice(0,6)],['Справа от адреса',Object.keys(toolNames).slice(6)]]){
+   const row=document.createElement('div')
+   root.append(title,row)
+   const shown=visibleTools.filter(k=>keys.includes(k))
+   for(const k of [...shown,...keys.filter(k=>!shown.includes(k))]){
+     const chip=document.createElement('span'),label=document.createElement('label'),box=document.createElement('input')
+     box.type='checkbox';box.checked=shown.includes(k)
+     box.onchange=()=>{visibleTools=box.checked?[...visibleTools,k]:visibleTools.filter(x=>x!==k);savePanels()}
+     label.append(box,' '+toolNames[k]);chip.append(label);row.append(chip)
+     if(box.checked)for(const d of [-1,1]){
+       const b=document.createElement('button'),other=shown[shown.indexOf(k)+d]
+       b.textContent=d<0?'‹':'›';b.title=d<0?'Сдвинуть влево':'Сдвинуть вправо';b.disabled=!other
+       b.onclick=()=>{const i=visibleTools.indexOf(k),j=visibleTools.indexOf(other);visibleTools[i]=other;visibleTools[j]=k;savePanels()}
+       chip.append(b)
+     }
+   }
+ }
+}
+all('[data-cmd]').forEach(b=>b.onclick=()=>post(b.dataset.cmd))
+$('#filter').oninput=()=>{
+ let count=0,term=$('#filter').value.toLowerCase().trim().replaceAll('ё','е')
+ all('#settings article').forEach(el=>{
+  el.hidden=!(el.textContent+' '+el.dataset.tags).toLowerCase().replaceAll('ё','е').includes(term)
+  if(!el.hidden) count++
+ })
+ $('#empty').hidden=count>0
+}
+const checks=all('.checks input')
+function bits(){return checks.reduce((n,b,i)=>b.checked?n|(1<<i):n,0)}
+function refreshChecks(){
+ $('#selectAllData').textContent=checks.every(b=>b.checked)?'Снять выделение':'Выбрать всё'
+ $('#clear').disabled=!bits()
+ $('#warning').textContent=bits()&8?'Могут удалиться заметка и свои обои новой вкладки.':bits()&4?'На некоторых сайтах понадобится повторный вход.':'Пароли и скачанные файлы сохранятся.'
+}
+checks.forEach(el=>el.onchange=refreshChecks)
+$('#selectAllData').onclick=()=>{const on=!checks.every(b=>b.checked); checks.forEach(b=>b.checked=on);refreshChecks()}
+refreshChecks()
+$('#clear').onclick=()=>post('clear:'+$('#period').selectedIndex+':'+bits())
+all('#placement button').forEach((el,i)=>el.onclick=()=>post('placement:'+i))
+for(let key of ['cpuCap','ramCap','strictRam','engine','theme','widgets','shortcuts','economy','effects','videoMode','interval','delay']){
+ const el=$('#'+key)
+ el.onchange=()=>post(key+':'+(el.tagName==='SELECT'?el.selectedIndex:Number(el.checked)))
+}
+function search(){
+ const value=$('#query').value.trim()
+ const url=value.startsWith('https://')
+ $('#paste').hidden=!url
+ const term=url?'':encodeURIComponent(value)
+ $('#google').href='https://chromewebstore.google.com/'+(term?'search/'+term:'category/extensions')+'?hl=ru'
+ $('#edge').href='https://microsoftedge.microsoft.com/addons/'+(term?'search/'+term:'Microsoft-Edge-Extensions-Home')+'?hl=ru'
+ $('#google').textContent=term?'Искать в Chrome ↗':'Открыть каталог ↗'
+ $('#edge').textContent=term?'Искать в Edge ↗':'Открыть каталог ↗'
+}
+search();$('#query').oninput=search
+$('#paste').onclick=()=>post('install:'+$('#query').value.trim())
+$('#query').onkeydown=e=>{if(e.key==='Enter')($('#paste').hidden?$('#google'):$('#paste')).click()}
+function tag(parent,type,text,cls){
+ const node=document.createElement(type);node.textContent=text||'';node.className=cls||'';parent.append(node);return node
+}
+let timeout,editing=-1
+function resetName(){
+ editing=-1;$('#groupName').value='';$('#createGroup').textContent='Создать группу';$('#cancelRename').hidden=true
+}
+$('#groupForm').onsubmit=e=>{
+ e.preventDefault();const name=$('#groupName').value.trim()
+ if(name){post((editing<0?'create':'rename')+':'+editing+':'+name);resetName()}
+}
+$('#cancelRename').onclick=resetName
+function showGroups(m){
+ const grid=$('#collection');grid.replaceChildren()
+ $('#candidate').textContent=m.pendingSite?'Добавить сайт  ·  '+new URL(m.pendingSite).host:''
+ if(!m.groups.length)tag(grid,'p','Создайте первую группу, например «Работа» или «Музыка».')
+ m.groups.forEach((g,i)=>{
+  const card=tag(grid,'article','','collection')
+  card.style.setProperty('--tone',['#afa1ff','#76e3d6','#ffb391','#87bdff','#ed97cc'][i%5])
+  const head=tag(card,'div','','title')
+  tag(head,'span',g.Name.slice(0,1).toUpperCase(),'symbol');tag(head,'h2',g.Name);tag(head,'small',String(g.Links.length))
+  const cmd=(c,n='')=>post(c+':'+i+':'+n)
+  g.Links.forEach((u,j)=>{
+   const row=tag(card,'div','','siteRow'),url=new URL(u)
+   const a=tag(row,'button',url.host+(url.pathname==='/'?'':url.pathname));a.title=u;a.onclick=()=>cmd('visit',j)
+   const del=tag(row,'button','×','link red');del.title='Убрать из группы';del.onclick=()=>cmd('remove',j)
+  })
+  const tools=tag(card,'div','','tools')
+  if(m.pendingSite)tag(tools,'button','+ Добавить сайт','primary').onclick=()=>cmd('add')
+  if(g.Links.length)tag(tools,'button','Открыть все').onclick=()=>cmd('all')
+  tag(tools,'button','Переименовать','link').onclick=()=>{
+   editing=i;$('#groupName').value=g.Name;$('#groupName').focus();$('#groupName').select();$('#createGroup').textContent='Сохранить';$('#cancelRename').hidden=false
+  }
+  tag(tools,'button','Удалить','link red').onclick=()=>cmd('delete')
+ })
+}
+window.chrome.webview.addEventListener('message',e=>{
+ const m=e.data
+ if(m.kind==='limits'){$('#limitInfo').textContent=m.text;return}
+ if(m.kind==='stats'){
+   $('#counts').replaceChildren(...m.counts.map((v,i)=>{
+     const el=document.createElement('div')
+     el.style.cssText='background:#090b154d;border:1px solid var(--line);border-radius:14px;padding:14px'
+     const number=document.createElement('b')
+     number.style.cssText='display:block;color:#86e5d6;font-size:23px;margin-top:4px'
+     number.textContent=v.toLocaleString('ru-RU')
+     el.append(['Сегодня','За месяц','Всего'][i],number)
+     return el
+   }))
+   return
+ }
+ if(m.kind==='groups'){showGroups(m)}
+ else if(m.kind==='vault'){
+   $('#accounts').disabled=!m.saved
+   $('#vaultState').textContent=m.saved?'Хранилище на этом компьютере':'Пока нет импортированных паролей'
+ }else if(m.kind==='importResult'){
+   $('#importResult').hidden=false;$('#importResult').textContent=m.text
+ }else if(m.kind==='state'){
+   const p=m.preferences
+   renderPanels(p.Panels)
+   $('#appVersion').textContent='Melan '+m.appVersion
+   $('#releaseStatus').textContent=m.releaseStatus
+   $('#checkRelease').disabled=$('#installRelease').disabled=m.releaseBusy
+   $('#installRelease').hidden=!m.readyVersion
+   $('#autoCheck').checked=p.AutoCheck
+   $('#cpuCap').selectedIndex=p.CpuCap;$('#ramCap').selectedIndex=p.RamCap
+   $('#strictRam').disabled=!p.RamCap;$('#strictRam').checked=p.StrictRam
+   $('#theme').selectedIndex=Math.max(0,p.Theme)
+   $('#engine').selectedIndex=p.Engine
+   $('#widgets').checked=p.Widgets;$('#shortcuts').checked=p.Shortcuts
+   $('#videoMode').selectedIndex=p.VideoMode;$('#effects').checked=p.SimpleEffects;$('#economy').checked=m.economy
+   $('#delay').disabled=!m.economy;$('#delay').selectedIndex=p.SleepDelay;$('#interval').selectedIndex=p.SampleRate
+   all('#placement button').forEach((el,i)=>{el.classList.toggle('on',i===m.placement);el.setAttribute('aria-pressed',String(i===m.placement))})
+   $('#network').textContent=m.network
+   $('#blockState').textContent=(m.protection?'Защита включена':'Защита отключена')+'  ·  '+(m.economy?'Экономия памяти включена':'Экономия памяти отключена')
+   $('#blockSites').replaceChildren()
+   for(const [host,value] of Object.entries(m.blockSites||{})){
+     const row=tag($('#blockSites'),'div','','row')
+     tag(row,'span',host+'  ·  '+(value?'Свои правила':'Без защиты'))
+     tag(row,'button','Сбросить','link').onclick=()=>post('blockReset:'+host)
+   }
+   $('#forget').hidden=$('#sites').hidden=!m.configured
+   $('#choices').replaceChildren()
+   for(const [host,value] of Object.entries(m.choices||{})){
+     const row=tag($('#choices'),'div','','row')
+     tag(row,'span',host+'  ·  '+(value?'Прокси':'Напрямую'))
+     tag(row,'button','Сбросить','link').onclick=()=>post('resetHost:'+host)
+   }
+ }else if(m.kind==='extensions'){
+   const list=$('#installed');list.replaceChildren()
+   if(!m.items.length)tag(list,'p','Пока нет установленных расширений. Выберите один из каталогов выше.').style.marginTop='18px'
+   for(const item of m.items){
+      const row=tag(list,'div','','row')
+      tag(row,'strong',item.name)
+      const actions=tag(row,'div','','tools')
+      tag(actions,'button',item.enabled?'Отключить':'Включить').onclick=()=>post('enable:'+item.id)
+      tag(actions,'button','Удалить','red').onclick=()=>post('remove:'+item.id)
+   }
+ }else if(m.kind==='note'){
+    $('#toast').textContent=m.text;$('#toast').hidden=false;clearTimeout(timeout);timeout=setTimeout(()=>$('#toast').hidden=true,4200)
+ }
+})
+post('ready');if(store)post('list')
+</script></body></html>
+
+

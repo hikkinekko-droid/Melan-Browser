@@ -1,0 +1,5 @@
+HaGeZi's Multi LIGHT — wildcard domains, unmodified local snapshot.
+Source: https://github.com/hagezi/dns-blocklists
+File: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/light-onlydomains.txt
+License: GNU GPL version 3. See LICENSE and the original header of light.txt.
+The filter is a separate plain-text data file. No web activity is sent to the list provider.
